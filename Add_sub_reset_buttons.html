@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      function Card(props){
+        return (
+          <div>
+            <h1>{props.title}</h1>
+          </div>
+        );
+      }
+
+      function Calci(){
+        const [count, setCount] = useState(0);
+
+        function add(){
+          setCount(count + 1);
+        }
+
+        function sub(){
+          setCount(count - 1);
+        }
+
+        function reset(){
+          setCount(0);
+        }
+
+        return(
+          <div>
+            <button onClick={add}>Add</button>
+            <button onClick={sub}>Sub</button>
+            <button onClick={reset}>Reset</button>
+            <br /><br />
+            <input type="text" value={count} readOnly />
+          </div>
+        )
+      }
+
+      function App(){
+        return(
+          <div>
+            <Card title="Welcome" />
+            <Card title="Rajkumar" />
+            <Calci />
+          </div>
+        )
+      }
+
+      
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
